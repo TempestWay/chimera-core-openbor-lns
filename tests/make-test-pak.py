@@ -224,12 +224,25 @@ def tone(freq, ms, rate=22050, volume=0.35, slide=0.0):
 ANIM_STAND = "\tframe data/chars/hero/stand.png\n"
 
 HERO = """name Hero
+selectcol 1
 type player
 health 100
 speed 12
 jumpheight 4
 shadow 3
 diesound data/sounds/fall.wav
+
+anim select
+    loop 1
+    delay 30
+    offset 20 63
+    frame data/chars/hero/stand.png
+
+anim waiting
+    loop 1
+    delay 30
+    offset 20 63
+    frame data/chars/hero/stand.png
 
 anim idle
 \tloop 1
@@ -354,7 +367,7 @@ at 500
 
 # The probe: OpenBOR runs data/scripts/update.c every pass of its loop. It
 # writes to OpenBOR's log (the core's error output) what the game learns
-# from the machine: every 60th pass the game's clock, the date and a random
+# from the machine: every 60th pass the game's clock and a random
 # number, and every key a player newly presses.
 PROBE = """void key(int p, int n, char name)
 {
@@ -375,8 +388,7 @@ void main()
     setglobalvar("probe_n", n + 1);
     if (n % 60 == 0)
     {
-        log("probe n=" + n + " elapsed=" + openborvariant("elapsed_time") + " unix=" + datetime_gettimestamp() +
-            " date=" + datetime_format("%Y-%m-%dT%H:%M:%S") + " rnd=" + rand() + "\\n");
+        log("probe n=" + n + " elapsed=" + openborvariant("elapsed_time") + " rnd=" + rand() + "\\n");
     }
     for (p = 0; p < 4; p++)
     {
@@ -419,7 +431,7 @@ def files():
     yield "data/bgs/complete.png", screen("STAGE CLEAR", 6)
     yield "data/bgs/unlockbg.png", screen("UNLOCKED", 9)
     for i in range(1, 7):
-        yield "data/sprites/shadow%d.png" % i, shadow()
+        yield "data/sprites/shadow%d.gif" % i, gif(*unpng(shadow()))
     yield "data/sprites/font.png", font(2)
     yield "data/sprites/font2.png", font(9)
     yield "data/sprites/font3.png", font(3)

@@ -47,6 +47,6 @@ jobs:
           echo '{"pack":["test.pak"]}' > build/game/slots
           host=$PWD/kit/build/meson-linux/source/host
           gcc -O2 -Ikit/source/host waterbox/run-wbx.c "$host/libminiboxhost.so" -Wl,-rpath,"$host" -o build/run
-          build/run build/guest/core.wbx build/game --frames 300 > build/first
-          build/run build/guest/core.wbx build/game --frames 300 --session-at 150 > build/replay
+          build/run build/guest/core.wbx build/game --frames 1050 --press 300:P1Start:4 --press 400:P1Start:4 --press 500:P1Start:4 --press 600:P1Start:4 --press 700:P1Start:4 > build/first
+          build/run build/guest/core.wbx build/game --frames 1050 --press 300:P1Start:4 --press 400:P1Start:4 --press 500:P1Start:4 --press 600:P1Start:4 --press 700:P1Start:4 --session-at 450 > build/replay
           diff -q build/first build/replay
