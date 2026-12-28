@@ -17,7 +17,8 @@ jobs:
           ref: d675069680e060c1307453bc2833b99f3006594e
           path: kit
           persist-credentials: false
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: kit
         with:
           path: kit/build/meson-linux
           key: kit-d6750696-v1
@@ -26,7 +27,12 @@ jobs:
           sudo apt-get install -y meson ninja-build
           meson setup kit/build/meson-linux kit
           ninja -C kit/build/meson-linux > kit.log || { tail -60 kit.log; exit 1; }
-      - run: bash waterbox/build-package.sh -m kit
+      - uses: actions/cache/save@v4
+         if: steps.kit.outputs.cache-hit != 'true'
+         with:
+           path: kit/build/meson-linux
+           key: kit-d6750696-v1
+       - run: bash waterbox/build-package.sh -m kit
         env:
           CORE_VERSION: ${{ github.sha }}
       - uses: actions/upload-artifact@v4

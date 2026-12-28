@@ -37,7 +37,7 @@ mb="$(cd "$mb" && pwd)"
 # the guest (guest.mk runs check-wbx before it calls core.wbx built); the log
 # goes into build/, which a fresh clone does not have yet
 mkdir -p "$root/build"
-make -C "$here" -f guest.mk MB="$mb" -j"$(nproc)" > "$root/build/package-make.log" 2>&1 || {
+make -C "$here" -k -f guest.mk MB="$mb" -j"$(nproc)" > "$root/build/package-make.log" 2>&1 || {
 	grep -E "error:|undefined reference" "$root/build/package-make.log" || true; tail -20 "$root/build/package-make.log" >&2; echo "the guest build failed (build/package-make.log)" >&2; exit 1; }
 sh "$mb/source/guest/check-wbx.sh" "$root/build/guest/core.wbx"
 
