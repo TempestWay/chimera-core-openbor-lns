@@ -28,11 +28,11 @@ jobs:
           meson setup kit/build/meson-linux kit
           ninja -C kit/build/meson-linux > kit.log || { tail -60 kit.log; exit 1; }
       - uses: actions/cache/save@v4
-         if: steps.kit.outputs.cache-hit != 'true'
-         with:
-           path: kit/build/meson-linux
-           key: kit-d6750696-v1
-       - run: bash waterbox/build-package.sh -m kit
+        if: steps.kit.outputs.cache-hit != 'true'
+        with:
+          path: kit/build/meson-linux
+          key: kit-d6750696-v1
+      - run: bash waterbox/build-package.sh -m kit
         env:
           CORE_VERSION: ${{ github.sha }}
       - uses: actions/upload-artifact@v4
