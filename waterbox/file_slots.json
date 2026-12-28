@@ -1,0 +1,28 @@
+{
+  "_comment": "An OpenBOR project is one game: its .pak file. A project can add OpenBOR's own save files to start from (what Export Save Data writes): the game's settings, its saved progress and its high scores.",
+  "slots": [
+    {
+      "id": "pack",
+      "title": "slot.pack",
+      "min": 1,
+      "max": 1,
+      "formats": [
+        "pak"
+      ],
+      "help": "slot.pack.help"
+    },
+    {
+      "id": "savedata",
+      "title": "slot.savedata",
+      "min": 0,
+      "max": 8,
+      "formats": [
+        "cfg",
+        "sav",
+        "hi",
+        "scr"
+      ],
+      "help": "slot.savedata.help"
+    }
+  ]
+}

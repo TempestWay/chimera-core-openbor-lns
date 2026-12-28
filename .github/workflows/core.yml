@@ -1,0 +1,46 @@
+name: Build and test
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ToolAssisted-run/chimera-common-minibox
+          ref: d675069680e060c1307453bc2833b99f3006594e
+          path: kit
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: kit/build/meson-linux
+          key: kit-d6750696-v1
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y meson ninja-build
+          meson setup kit/build/meson-linux kit
+          ninja -C kit/build/meson-linux > kit.log || { tail -60 kit.log; exit 1; }
+      - run: bash waterbox/build-package.sh -m kit
+        env:
+          CORE_VERSION: ${{ github.sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openbor-lns-x86_64
+          path: build/package/openbor-lns.chimeraCore
+          if-no-files-found: error
+      - name: Test replay after reopening
+        run: |
+          mkdir build/game
+          python3 tests/make-test-pak.py build/game/test.pak
+          echo '{"pack":["test.pak"]}' > build/game/slots
+          host=$PWD/kit/build/meson-linux/source/host
+          gcc -O2 -Ikit/source/host waterbox/run-wbx.c "$host/libminiboxhost.so" -Wl,-rpath,"$host" -o build/run
+          build/run build/guest/core.wbx build/game --frames 300 > build/first
+          build/run build/guest/core.wbx build/game --frames 300 --session-at 150 > build/replay
+          diff -q build/first build/replay

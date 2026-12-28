@@ -1,0 +1,155 @@
+--- a/engine/openbor.c
++++ b/engine/openbor.c
+@@ -35362,6 +35362,13 @@
+     //printf("savedata.logo %d\n", savedata.logo);
+ 
+     va_start(arglist, msg);
++    {
++        extern void chimera_bor_shutdown(int, const char *, va_list);
++        va_list copy;
++        va_copy(copy, arglist);
++        chimera_bor_shutdown(status, msg, copy);
++        va_end(copy);
++    }
+     vsprintf(buf, msg, arglist);
+     va_end(arglist);
+ 
+@@ -40090,6 +40097,10 @@
+     printf("Game Selected: %s\n\n", packfile);
+     loadsettings();
+     startup();
++    {
++        extern void chimera_bor_started(void);
++        chimera_bor_started();
++    }
+ 
+     if(skiptoset < 0)
+     {
+--- a/engine/sdl/control.h
++++ b/engine/sdl/control.h
+@@ -81,45 +81,45 @@
+ #endif
+ #endif
+ 
+-#define	CONTROL_DEFAULT2_UP			((JOY_LIST_FIRST + 1) + JOY_MAX_INPUTS)
+-#define	CONTROL_DEFAULT2_RIGHT		((JOY_LIST_FIRST + 2) + JOY_MAX_INPUTS)
+-#define	CONTROL_DEFAULT2_DOWN		((JOY_LIST_FIRST + 3) + JOY_MAX_INPUTS)
+-#define	CONTROL_DEFAULT2_LEFT		((JOY_LIST_FIRST + 4) + JOY_MAX_INPUTS)
+-#define CONTROL_DEFAULT2_FIRE1		((JOY_LIST_FIRST + 5) + JOY_MAX_INPUTS)
+-#define CONTROL_DEFAULT2_FIRE2		((JOY_LIST_FIRST + 6) + JOY_MAX_INPUTS)
+-#define	CONTROL_DEFAULT2_FIRE3		((JOY_LIST_FIRST + 7) + JOY_MAX_INPUTS)
+-#define	CONTROL_DEFAULT2_FIRE4		((JOY_LIST_FIRST + 8) + JOY_MAX_INPUTS)
+-#define	CONTROL_DEFAULT2_FIRE5		((JOY_LIST_FIRST + 9) + JOY_MAX_INPUTS)
+-#define	CONTROL_DEFAULT2_FIRE6		((JOY_LIST_FIRST + 10) + JOY_MAX_INPUTS)
+-#define CONTROL_DEFAULT2_START		((JOY_LIST_FIRST + 11) + JOY_MAX_INPUTS)
++#define	CONTROL_DEFAULT2_UP			SDL_SCANCODE_I
++#define	CONTROL_DEFAULT2_RIGHT		SDL_SCANCODE_L
++#define	CONTROL_DEFAULT2_DOWN		SDL_SCANCODE_K
++#define	CONTROL_DEFAULT2_LEFT		SDL_SCANCODE_J
++#define CONTROL_DEFAULT2_FIRE1		SDL_SCANCODE_Q
++#define CONTROL_DEFAULT2_FIRE2		SDL_SCANCODE_W
++#define	CONTROL_DEFAULT2_FIRE3		SDL_SCANCODE_E
++#define	CONTROL_DEFAULT2_FIRE4		SDL_SCANCODE_R
++#define	CONTROL_DEFAULT2_FIRE5		SDL_SCANCODE_T
++#define	CONTROL_DEFAULT2_FIRE6		SDL_SCANCODE_Y
++#define CONTROL_DEFAULT2_START		SDL_SCANCODE_U
+ #define CONTROL_DEFAULT2_SCREENSHOT ((JOY_LIST_FIRST + 12) + JOY_MAX_INPUTS)
+ #define	CONTROL_DEFAULT2_ESC        ((JOY_LIST_FIRST + 15) + JOY_MAX_INPUTS)
+ 
+-#define	CONTROL_DEFAULT3_UP			((JOY_LIST_FIRST + 1) + (JOY_MAX_INPUTS * 2))
+-#define	CONTROL_DEFAULT3_RIGHT		((JOY_LIST_FIRST + 2) + (JOY_MAX_INPUTS * 2))
+-#define	CONTROL_DEFAULT3_DOWN		((JOY_LIST_FIRST + 3) + (JOY_MAX_INPUTS * 2))
+-#define	CONTROL_DEFAULT3_LEFT		((JOY_LIST_FIRST + 4) + (JOY_MAX_INPUTS * 2))
+-#define CONTROL_DEFAULT3_FIRE1		((JOY_LIST_FIRST + 5) + (JOY_MAX_INPUTS * 2))
+-#define CONTROL_DEFAULT3_FIRE2		((JOY_LIST_FIRST + 6) + (JOY_MAX_INPUTS * 2))
+-#define	CONTROL_DEFAULT3_FIRE3		((JOY_LIST_FIRST + 7) + (JOY_MAX_INPUTS * 2))
+-#define	CONTROL_DEFAULT3_FIRE4		((JOY_LIST_FIRST + 8) + (JOY_MAX_INPUTS * 2))
+-#define	CONTROL_DEFAULT3_FIRE5		((JOY_LIST_FIRST + 9) + (JOY_MAX_INPUTS * 2))
+-#define	CONTROL_DEFAULT3_FIRE6		((JOY_LIST_FIRST + 10) + (JOY_MAX_INPUTS * 2))
+-#define CONTROL_DEFAULT3_START		((JOY_LIST_FIRST + 11) + (JOY_MAX_INPUTS * 2))
++#define	CONTROL_DEFAULT3_UP			SDL_SCANCODE_KP_8
++#define	CONTROL_DEFAULT3_RIGHT		SDL_SCANCODE_KP_6
++#define	CONTROL_DEFAULT3_DOWN		SDL_SCANCODE_KP_2
++#define	CONTROL_DEFAULT3_LEFT		SDL_SCANCODE_KP_4
++#define CONTROL_DEFAULT3_FIRE1		SDL_SCANCODE_KP_7
++#define CONTROL_DEFAULT3_FIRE2		SDL_SCANCODE_KP_9
++#define	CONTROL_DEFAULT3_FIRE3		SDL_SCANCODE_KP_1
++#define	CONTROL_DEFAULT3_FIRE4		SDL_SCANCODE_KP_3
++#define	CONTROL_DEFAULT3_FIRE5		SDL_SCANCODE_KP_0
++#define	CONTROL_DEFAULT3_FIRE6		SDL_SCANCODE_KP_PERIOD
++#define CONTROL_DEFAULT3_START		SDL_SCANCODE_KP_ENTER
+ #define CONTROL_DEFAULT3_SCREENSHOT ((JOY_LIST_FIRST + 12) + (JOY_MAX_INPUTS * 2))
+ #define	CONTROL_DEFAULT3_ESC        ((JOY_LIST_FIRST + 15) + (JOY_MAX_INPUTS * 2))
+ 
+-#define	CONTROL_DEFAULT4_UP			((JOY_LIST_FIRST + 1) + (JOY_MAX_INPUTS * 3))
+-#define	CONTROL_DEFAULT4_RIGHT		((JOY_LIST_FIRST + 2) + (JOY_MAX_INPUTS * 3))
+-#define	CONTROL_DEFAULT4_DOWN		((JOY_LIST_FIRST + 3) + (JOY_MAX_INPUTS * 3))
+-#define	CONTROL_DEFAULT4_LEFT		((JOY_LIST_FIRST + 4) + (JOY_MAX_INPUTS * 3))
+-#define CONTROL_DEFAULT4_FIRE1		((JOY_LIST_FIRST + 5) + (JOY_MAX_INPUTS * 3))
+-#define CONTROL_DEFAULT4_FIRE2		((JOY_LIST_FIRST + 6) + (JOY_MAX_INPUTS * 3))
+-#define	CONTROL_DEFAULT4_FIRE3		((JOY_LIST_FIRST + 7) + (JOY_MAX_INPUTS * 3))
+-#define	CONTROL_DEFAULT4_FIRE4		((JOY_LIST_FIRST + 8) + (JOY_MAX_INPUTS * 3))
+-#define	CONTROL_DEFAULT4_FIRE5		((JOY_LIST_FIRST + 9) + (JOY_MAX_INPUTS * 3))
+-#define	CONTROL_DEFAULT4_FIRE6		((JOY_LIST_FIRST + 10) + (JOY_MAX_INPUTS * 3))
+-#define CONTROL_DEFAULT4_START		((JOY_LIST_FIRST + 11) + (JOY_MAX_INPUTS * 3))
++#define	CONTROL_DEFAULT4_UP			SDL_SCANCODE_1
++#define	CONTROL_DEFAULT4_RIGHT		SDL_SCANCODE_4
++#define	CONTROL_DEFAULT4_DOWN		SDL_SCANCODE_2
++#define	CONTROL_DEFAULT4_LEFT		SDL_SCANCODE_3
++#define CONTROL_DEFAULT4_FIRE1		SDL_SCANCODE_5
++#define CONTROL_DEFAULT4_FIRE2		SDL_SCANCODE_6
++#define	CONTROL_DEFAULT4_FIRE3		SDL_SCANCODE_7
++#define	CONTROL_DEFAULT4_FIRE4		SDL_SCANCODE_8
++#define	CONTROL_DEFAULT4_FIRE5		SDL_SCANCODE_9
++#define	CONTROL_DEFAULT4_FIRE6		SDL_SCANCODE_0
++#define CONTROL_DEFAULT4_START		SDL_SCANCODE_MINUS
+ #define CONTROL_DEFAULT4_SCREENSHOT ((JOY_LIST_FIRST + 12) + (JOY_MAX_INPUTS * 3))
+ #define	CONTROL_DEFAULT4_ESC        ((JOY_LIST_FIRST + 15) + (JOY_MAX_INPUTS * 3))
+ 
+--- a/engine/sdl/sdlport.c
++++ b/engine/sdl/sdlport.c
+@@ -137,19 +137,9 @@
+ 	dirExists(logsDir, 1);
+ 	dirExists(screenShotsDir, 1);
+ 
+-   // Test command line argument to launch MOD
+-   int romArg = 0;
+-   if(argc > 1) {
+-      memcpy(packfile, argv[1], strlen(argv[1]));
+-      if(fileExists(packfile)) {
+-         romArg = 1;
+-      }
+-   }
+-
+-   if(!romArg) {
+-       Menu();
+-   }
+-
++    /* Chimera already selected and mounted the pack. */
++    if(argc != 2 || strlen(argv[1]) >= sizeof(packfile)) return 1;
++    strcpy(packfile, argv[1]);
+ #ifndef SKIP_CODE
+ 	getPakName(pakname, -1);
+ 	video_set_window_title(pakname);
+--- a/engine/source/ramlib/ram.c
++++ b/engine/source/ramlib/ram.c
+@@ -115,7 +115,7 @@
+ #elif SYMBIAN
+     return GetFreeAmount();
+ #else
+-    struct mallinfo mi = mallinfo();
++    struct mallinfo2 mi = mallinfo2();
+ #ifdef _INCLUDE_MALLOC_H_
+     // Standard ANSI C Implementation
+     return (systemRam - (mi.arena + stackSize)) / byte_size;
+--- a/engine/source/utils.c
++++ b/engine/source/utils.c
+@@ -304,7 +304,7 @@
+         writeToLogFile("Out of memory!\n");
+         writeToLogFile("Allocation of size %i failed in function '%s' at %s:%i.\n", size, func, file, line);
+ #ifndef WIN
+-        writeToLogFile("Memory usage at exit: %u\n", mallinfo().arena);
++        writeToLogFile("Memory usage at exit: %u\n", mallinfo2().arena);
+ #endif
+         borExit(2);
+     }
